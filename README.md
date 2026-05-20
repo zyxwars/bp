@@ -34,8 +34,7 @@ docker build -t backend:latest ./backend
 docker run \
  -e OPENROUTER_API_KEY=your-api-key \
  -v "./data:/app/data" \
- -v "./data/simulation/gameConfig.ts:\
- /app/src/config/gameConfig.ts:ro" \
+ -v "./data/simulation/gameConfig.ts:/app/src/config/gameConfig.ts:ro" \
  backend:latest pnpm start:simulate
 ```
 
