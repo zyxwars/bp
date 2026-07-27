@@ -20,7 +20,7 @@ func _open(attacker_id: int):
 	other_ids.assign(State.players.filter(func(p): return p.id != attacker_id).map(func(p): return p.id))
 	_defender_picker.reset(other_ids)
 	_invite_picker.reset(other_ids)
-	_submit_button.disabled = true
+	_update_submit_button()
 
 	await get_tree().process_frame
 	show()
@@ -35,13 +35,14 @@ func _ready() -> void:
 	_defender_picker.can_select_multiple = false
 
 	_submit_button.pressed.connect(_on_submit)
-	_submit_button.disabled = true
 	_dialog.closed.connect(_close)
+	_text_edit.text_changed.connect(_update_submit_button)
+	_update_submit_button()
 
 	_close()
 
 func _on_defender_changed():
-	_submit_button.disabled = _defender_picker.selected_player_ids.is_empty()
+	_update_submit_button()
 
 	if _defender_picker.selected_player_ids.is_empty():
 		return
@@ -54,7 +55,7 @@ func _on_defender_changed():
 
 
 func _on_submit():
-	if _defender_picker.selected_player_ids.is_empty():
+	if _defender_picker.selected_player_ids.is_empty() or _text_edit.text.length() == 0:
 		return
 
 	var invited: Array[int] = []
@@ -67,3 +68,9 @@ func _on_submit():
 		_text_edit.text,
 	)
 	_close()
+
+
+func _update_submit_button() -> void:
+	var has_message := _text_edit.text.length() > 0
+	_submit_button.disabled = _defender_picker.selected_player_ids.is_empty() or not has_message
+	_submit_button.text = "Attack" if has_message else "Write a message to continue"

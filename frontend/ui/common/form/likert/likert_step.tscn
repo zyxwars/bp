@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dyypnna1h3tas"]
+
+[node name="LikertStep" type="VBoxContainer" unique_id=1603619922]
+
+[node name="Label" type="Label" parent="." unique_id=596963910]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=67763711]
+unique_name_in_owner = true
+layout_mode = 2

@@ -24,6 +24,7 @@ func init(player_id: int):
 
 
 func _ready():
+	Events.game_started.connect(_reset_visuals)
 	Events.exploration_decided.connect(_on_exploration_decided)
 	Events.attack_resolved.connect(_on_attack_resolved)
 	Events.exploration_resolved.connect(_on_exploration_resolved)
@@ -31,6 +32,9 @@ func _ready():
 	_camera = get_viewport().get_camera_3d()
 	$ObjectSelector.pressed.connect(_on_island_pressed)
 
+	_fire_particles.hide()
+
+func _reset_visuals() -> void:
 	_fire_particles.hide()
 
 

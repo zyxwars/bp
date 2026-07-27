@@ -81,12 +81,17 @@ theme_override_font_sizes/font_size = 20
 text = "Objective"
 autowrap_mode = 3
 
-[node name="OverviewLabel2" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page1" unique_id=267644378]
+[node name="OverviewLabel2" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content/Page1" unique_id=267644378]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "Be the first player to reach 20 gold. Use strategy and diplomacy to outplay other players.
-Only one player can win. If multiple players reach 20+ gold simultaneously, the player with the most gold wins. Another round is played if the gold is tied."
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "Be the first player to reach 20 gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img]. Use strategy and diplomacy to outplay other players.
+Only one player can win. If multiple players reach 20+ gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] simultaneously, the player with the most gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] wins. Another round is played if the gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] is tied."
+fit_content = true
 autowrap_mode = 3
+scroll_active = false
 
 [node name="OverviewLabel3" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page1" unique_id=730401036]
 custom_minimum_size = Vector2(512, 0)
@@ -95,14 +100,19 @@ theme_override_font_sizes/font_size = 20
 text = "Overview"
 autowrap_mode = 3
 
-[node name="StatsLabel" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page1" unique_id=987654013]
+[node name="StatsLabel" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content/Page1" unique_id=987654013]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
 text = "Each round players split ships between exploration and combat.
-- Exploring ships each bring back 1 gold at the end of the round (guaranteed income).
+- Exploring ships each bring back 1 gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] at the end of the round (guaranteed income).
 - Ships kept at home are used for combat.
-- Splitting ships is a tradeoff between guaranteeed income and combat strength"
+- Splitting ships is a tradeoff between guaranteed income and combat strength."
+fit_content = true
 autowrap_mode = 3
+scroll_active = false
 
 [node name="Page2" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" index="1" unique_id=987654020 groups=["page"]]
 unique_name_in_owner = true
@@ -119,7 +129,7 @@ autowrap_mode = 3
 [node name="ExploreLabel" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page2" unique_id=987654021]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "All players secretly choose how many ships to send exploring. Players may bluff or misrepresent this number to other players."
+text = "All players secretly choose how many ships to send exploring. Players do not know each other's ship allocation. You'll be messaging with the other players throughout the game. Use the messages to your advantage to try to win."
 autowrap_mode = 3
 
 [node name="HSeparator" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content/Page2" unique_id=987654023]
@@ -151,30 +161,35 @@ theme_override_constants/separation = 8
 [node name="AttackerRole" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3/RolesContainer" unique_id=987654033]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "Attacker — Chooses a target and optionally invite allies to join."
+text = "Attacker. Chooses a target and optionally invite allies to join."
 autowrap_mode = 3
 
 [node name="DefenderRole" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3/RolesContainer" unique_id=987654034]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "Defender — When attacked, invites allies to help you defend."
+text = "Defender. When attacked, invites allies to help you defend."
 autowrap_mode = 3
 
 [node name="SidesRole" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3/RolesContainer" unique_id=987654035]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "Invited players — Choose to join the attack side, the defense side, or stay neutral."
+text = "Invited players. Other players may choose to join the attacking or defending side or to remain neutral"
 autowrap_mode = 3
 
 [node name="HSeparator2" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3" unique_id=987654036]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="OutcomeLabel" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3" unique_id=987654037]
+[node name="OutcomeLabel" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content/Page3" unique_id=987654037]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-text = "The winners capture half of each losers' gold and split it equally. The remainder is given to the leader."
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "The winners capture half of each losers' gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] and split it equally. The remainder is given to main attacker/defender."
+fit_content = true
 autowrap_mode = 3
+scroll_active = false
 
 [node name="Page4" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" index="3" unique_id=362632733 groups=["page"]]
 unique_name_in_owner = true
@@ -188,13 +203,18 @@ theme_override_font_sizes/font_size = 20
 text = "Resolution"
 autowrap_mode = 3
 
-[node name="AttackLabel" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/Page4" unique_id=812195753]
+[node name="AttackLabel" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content/Page4" unique_id=812195753]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
 text = "The side with more home ships wins, tie-breaker goes to defenders.
-After combat, all players collect gold from their exploring ships (1 gold per ship sent).
-All ships return home and next round starts"
+After combat, all players collect gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] from their exploring ships (1 gold [img width=18 height=18 color=#000000]res://assets/icons/gold.svg[/img] per ship sent).
+All ships return home and next round starts."
+fit_content = true
 autowrap_mode = 3
+scroll_active = false
 
 [node name="HSeparator2" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content/Page4" unique_id=526877032]
 layout_mode = 2

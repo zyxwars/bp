@@ -55,7 +55,7 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
-placeholder_text = "Add message to public discussion"
+placeholder_text = "What will you say to other players?"
 wrap_mode = 1
 
 [node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Buttons" parent_id_path=PackedInt32Array(66265892, 1298444312) index="0" unique_id=1619861871 instance=ExtResource("6_cgq0d")]

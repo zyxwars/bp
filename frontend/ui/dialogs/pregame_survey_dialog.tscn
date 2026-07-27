@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dxcv12ot2mwpt"]
+
+[ext_resource type="Theme" uid="uid://brryrwy431s5k" path="res://ui/common/theme.tres" id="1_y1osw"]
+[ext_resource type="Script" uid="uid://ba1jr6dxwvxf2" path="res://ui/dialogs/pregame_survey_dialog.gd" id="2_x6b6a"]
+[ext_resource type="PackedScene" uid="uid://bdxsqwquejg0c" path="res://ui/common/dialog.tscn" id="3_lwdh2"]
+[ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="5_0b0rk"]
+[ext_resource type="Texture2D" uid="uid://bvrunmt6h477u" path="res://assets/icons/arrow_forward.svg" id="6_tr2lo"]
+
+[node name="PregameSurveyDialog" type="Control" unique_id=819350514]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_y1osw")
+script = ExtResource("2_x6b6a")
+
+[node name="Dialog" parent="." unique_id=66265892 instance=ExtResource("3_lwdh2")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -468.5
+offset_top = -384.0
+offset_right = 468.5
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" parent="Dialog/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(66265892, 63976594) index="0" unique_id=49802641]
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" index="0" unique_id=64211240]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer" unique_id=390679474]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer" unique_id=881711842]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Intro" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Before the game starts, please answer a few short questions about your background and experience."
+autowrap_mode = 3
+
+[node name="Container" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1822898882]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1619861871 instance=ExtResource("5_0b0rk")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Submit"
+
+[node name="Icon" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="0" unique_id=917818684]
+texture = ExtResource("6_tr2lo")
+
+[node name="Title" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="1" unique_id=2141720592]
+text = "Pre-game survey"
+
+[node name="CloseButton" parent="Dialog/Control" parent_id_path=PackedInt32Array(66265892, 1090258654) index="1" unique_id=1248636943]
+visible = false
+
+[editable path="Dialog"]

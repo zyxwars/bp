@@ -11,6 +11,9 @@ signal game_started()
 signal help_opened()
 signal help_closed()
 
+signal tutorial_phase_started(phase_id: String, context: Dictionary)
+signal tutorial_phase_started_acknowledged()
+
 
 signal starting_round()
 signal round_started()
@@ -58,6 +61,7 @@ signal exploration_resolution_ship_arrived(player_id: int)
 
 signal round_ended()
 
+signal game_continued_after_gold_tie(previous_round: int, next_round: int, tied_player_ids: Array[int], tied_gold: int)
 signal player_won(player_id: int)
 
 

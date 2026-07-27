@@ -15,12 +15,14 @@
 [ext_resource type="PackedScene" uid="uid://673pppo03foe" path="res://ui/round_info.tscn" id="19_d13ii"]
 [ext_resource type="Texture2D" uid="uid://ck3twa3xyfc2j" path="res://assets/icons/help.svg" id="19_getpj"]
 [ext_resource type="Script" uid="uid://b5b7p2bo7gchn" path="res://ui/help_button.gd" id="20_ryguw"]
+[ext_resource type="PackedScene" uid="uid://dxcv12ot2mwpt" path="res://ui/dialogs/pregame_survey_dialog.tscn" id="21_ryguw"]
 [ext_resource type="PackedScene" uid="uid://d0nc7w2ogbptb" path="res://ui/dialogs/attack_side_dialog.tscn" id="24_xuqvo"]
 [ext_resource type="PackedScene" uid="uid://hesoqqvgxi6r" path="res://ui/dialogs/start_round_dialog.tscn" id="26_kq58d"]
 [ext_resource type="PackedScene" uid="uid://epxlxbxqkxq1" path="res://ui/dialogs/start_game_dialog.tscn" id="30_jq2sk"]
 [ext_resource type="PackedScene" uid="uid://wp7aix1jx2qa" path="res://ui/dialogs/network_error_dialog.tscn" id="30_kq58d"]
 [ext_resource type="PackedScene" uid="uid://cj4wi42y2jnp2" path="res://ui/dialogs/attack_resolved/attack_resolved_dialog.tscn" id="33_h8e4i"]
 [ext_resource type="PackedScene" uid="uid://tyextr88y81d" path="res://ui/dialogs/help_dialog.tscn" id="35_onbrd"]
+[ext_resource type="PackedScene" uid="uid://btma0r00xvlm7" path="res://ui/dialogs/tutorial_phase_dialog.tscn" id="36_tutorial"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ohs3"]
 content_margin_left = 4.0
@@ -38,6 +40,67 @@ corner_detail = 5
 shadow_color = Color(0, 0, 0, 0.2509804)
 shadow_size = 2
 shadow_offset = Vector2(0, 2)
+
+[sub_resource type="Animation" id="Animation_fade_out_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeOverlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fade_out"]
+resource_name = "fade_out"
+length = 0.225
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeOverlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fade_out"]
+_data = {
+&"RESET": SubResource("Animation_fade_out_reset"),
+&"fade_out": SubResource("Animation_fade_out")
+}
 
 [node name="Main" type="Node" unique_id=1691094552]
 script = ExtResource("1_getpj")
@@ -190,14 +253,39 @@ script = ExtResource("20_ryguw")
 [node name="RoundInfo" parent="UiManager/MarginContainer/GameUi" unique_id=728834783 instance=ExtResource("19_d13ii")]
 layout_mode = 0
 
+[node name="TutorialPhaseDialog" parent="UiManager/MarginContainer/GameUi" unique_id=758986726 instance=ExtResource("36_tutorial")]
+layout_mode = 1
+
 [node name="HelpDialog" parent="UiManager/MarginContainer" unique_id=987654001 instance=ExtResource("35_onbrd")]
 layout_mode = 2
 
 [node name="StartGameDialog" parent="UiManager/MarginContainer" unique_id=2063013835 instance=ExtResource("30_jq2sk")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
+[node name="PregameSurveyDialog" parent="UiManager/MarginContainer" unique_id=819350514 instance=ExtResource("21_ryguw")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
 [node name="NetworkErrorDialog" parent="UiManager" unique_id=879876917 instance=ExtResource("30_kq58d")]
 visible = false
 layout_mode = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="UiManager" unique_id=1017677603]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="FadeOutAnimation" type="AnimationPlayer" parent="UiManager" unique_id=1738619054]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_fade_out")

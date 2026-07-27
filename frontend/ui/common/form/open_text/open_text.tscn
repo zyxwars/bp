@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bbo6l08rnac26"]
+
+[ext_resource type="Script" uid="uid://d23ucjc7wwxtk" path="res://ui/common/form/open_text/open_text.gd" id="1_lp7ep"]
+
+[node name="OpenText" type="VBoxContainer" unique_id=790049236]
+offset_right = 8.0
+offset_bottom = 155.0
+theme_override_constants/separation = 16
+script = ExtResource("1_lp7ep")
+
+[node name="Label" type="Label" parent="." unique_id=68342250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=839384035]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+placeholder_text = "Your answer"
+wrap_mode = 1
+scroll_fit_content_height = true

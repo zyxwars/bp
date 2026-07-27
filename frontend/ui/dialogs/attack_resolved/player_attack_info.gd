@@ -7,27 +7,36 @@ const NEGATIVE_CHANGE_COLOR := Color("eb4034")
 @onready var _avatar: TextureRect = $HBoxContainer/TextureRect
 @onready var _stats: Control = $HBoxContainer/VBoxContainer
 @onready var _name: Label = %Name
+@onready var _detail: Label = %Detail
+@onready var _ship_count_row: Control = $HBoxContainer/VBoxContainer/HBoxContainer
+@onready var _gold_row: Control = $HBoxContainer/VBoxContainer/HBoxContainer2
 @onready var _count: Label = %Count
 @onready var _gold: Label = %Gold
 @onready var _gold_change: Label = %GoldChange
 
 
-func init(player_id: int, disabled_status: String = "") -> void:
+func init(player_id: int, detail_text: String = "") -> void:
 	var player: PlayerState = State.players[player_id]
 	_avatar.texture = AvatarLoader.get_player_avatar(player.id)
-
-	# Disabled players didn't accept the invite to join
-	if disabled_status != "":
-		_stats.hide()
-		_avatar.self_modulate = Color(0.55, 0.55, 0.55, 0.5)
-		_name.show()
-		_name.text = disabled_status
-		return
+	_avatar.self_modulate = Color.WHITE
+	_stats.show()
+	_name.show()
+	_detail.hide()
+	_ship_count_row.show()
+	_gold_row.show()
 
 	var player_name = AvatarLoader.get_player_name(player.id)
 	if player == State.get_this_player():
 		player_name += " (You)"
 	_name.text = player_name
+
+	if detail_text != "":
+		_ship_count_row.hide()
+		_gold_row.hide()
+		_detail.show()
+		_detail.text = detail_text
+		_avatar.self_modulate = Color(0.55, 0.55, 0.55, 0.5)
+		return
 
 	_count.text = str(player.get_ships_at_home())
 	_gold.text = "%d" % player.gold

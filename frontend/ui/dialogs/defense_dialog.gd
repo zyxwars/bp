@@ -18,6 +18,7 @@ func _open(attacker_id: int, defender_id: int):
 	_defender_id = defender_id
 
 	_text_edit.clear()
+	_update_submit_button()
 	_info.text = "%s decided to attack you!" % AvatarLoader.get_player_name(attacker_id)
 	var other_ids: Array[int] = []
 	other_ids.assign(State.players.filter(func(p): return p.id != attacker_id and p.id != defender_id).map(func(p): return p.id))
@@ -33,10 +34,15 @@ func _ready() -> void:
 	Events.deciding_defense.connect(_open)
 	_submit_button.pressed.connect(_on_submit)
 	_dialog.closed.connect(_close)
+	_text_edit.text_changed.connect(_update_submit_button)
+	_update_submit_button()
 
 	_close()
 
 func _on_submit():
+	if _text_edit.text.length() == 0:
+		return
+
 	var invited: Array[int] = []
 	invited.assign(_invite_picker.selected_player_ids)
 	Events.decide_defense_submitted.emit(
@@ -47,3 +53,9 @@ func _on_submit():
 		_text_edit.text,
 	)
 	_close()
+
+
+func _update_submit_button() -> void:
+	var has_message := _text_edit.text.length() > 0
+	_submit_button.disabled = not has_message
+	_submit_button.text = "Submit" if has_message else "Write a message to continue"

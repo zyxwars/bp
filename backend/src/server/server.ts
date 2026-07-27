@@ -10,6 +10,7 @@ import express, {
 import helmet from "helmet";
 import { config } from "../config/config.ts";
 import { Logger } from "../common/logger.ts";
+import { formRouter } from "../server/formRouter.ts";
 import { logRouter } from "../server/logRouter.ts";
 import { llmRouter } from "./llmRouter.ts";
 
@@ -35,6 +36,7 @@ app.use((req, _res, next) => {
 // Routes
 app.use("/llm", llmRouter);
 app.use("/log", logRouter);
+app.use("/form", formRouter);
 
 // Error handling
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {

@@ -3,6 +3,16 @@
 extends Node
 
 
+func _async_submit_form(form_type: String, data: Dictionary) -> Variant:
+	var body := {
+		"userId": State.user_id,
+		"sessionId": State.session_id,
+		"formType": form_type,
+		"data": data,
+	}
+	return await _async_post("/form", body)
+
+
 func _async_post(url: String, req_body: Variant) -> Variant:
 	var api_url: String = Bootstrap.backend_url
 

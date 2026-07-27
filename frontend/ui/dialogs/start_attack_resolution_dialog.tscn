@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://brryrwy431s5k" path="res://ui/common/theme.tres" id="1_gj704"]
 [ext_resource type="Script" uid="uid://bcjxvbklwpxk5" path="res://ui/dialogs/start_attack_resolution_dialog.gd" id="2_36vh2"]
 [ext_resource type="PackedScene" uid="uid://bdxsqwquejg0c" path="res://ui/common/dialog.tscn" id="3_xc28g"]
-[ext_resource type="PackedScene" uid="uid://lm5v78efgrvf" path="res://ui/common/hint_label.tscn" id="4_63nfb"]
 [ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="5_atfgl"]
 [ext_resource type="Texture2D" uid="uid://bvrunmt6h477u" path="res://assets/icons/arrow_forward.svg" id="6_x2ild"]
 
@@ -23,9 +22,16 @@ offset_right = 544.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="HintLabel" parent="Dialog/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(66265892, 49802641) index="0" unique_id=259648368 instance=ExtResource("4_63nfb")]
+[node name="HintLabel" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(66265892, 49802641) index="0" unique_id=259648368]
+custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
 text = "Press 'Continue' to start combat"
+fit_content = true
+autowrap_mode = 3
+scroll_active = false
 
 [node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Buttons" parent_id_path=PackedInt32Array(66265892, 1298444312) index="0" unique_id=1619861871 instance=ExtResource("5_atfgl")]
 unique_name_in_owner = true

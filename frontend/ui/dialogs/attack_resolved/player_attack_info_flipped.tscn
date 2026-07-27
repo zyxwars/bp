@@ -27,6 +27,14 @@ size_flags_horizontal = 8
 text = "Name"
 horizontal_alignment = 2
 
+[node name="Detail" type="Label" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Invited by Red."
+horizontal_alignment = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1310479024]
 layout_mode = 2
 size_flags_horizontal = 8

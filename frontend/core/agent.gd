@@ -72,6 +72,7 @@ func _ready() -> void:
 	Events.player_attack_side_decided.connect(_on_record_attack_side_decided)
 	Events.attack_resolved.connect(_on_record_attack_resolved)
 	Events.exploration_resolved.connect(_on_record_exploration_resolved)
+	Events.game_continued_after_gold_tie.connect(_on_record_game_continued_after_gold_tie)
 
 # Handlers
 
@@ -175,7 +176,7 @@ func _on_decide_attack_side(attacker_id: int, defender_id: int, attacker_invited
 # Memory
 
 func _on_record_attacker_chosen(attacker_id: int) -> void:
-	_record_memory("Round %s | %s was chosen as the attacker." % [State.game_round, _get_player_name(attacker_id)])
+	_record_memory("Round %s | %s was randomly chosen as the attacker." % [State.game_round, _get_player_name(attacker_id)])
 
 func _on_record_exploration_decided(player_id: int, _ship_count: int, discussion: String) -> void:
 	_record_memory("Round %s | %s says: %s" % [State.game_round, _get_player_name(player_id), discussion])
@@ -247,4 +248,18 @@ func _on_record_exploration_resolved() -> void:
 			State.SHIP_COUNT,
 			player.exploration_ship_count,
 		])
-	_record_memory("Round %s end | %s" % [State.game_round, " | ".join(parts)])
+	_record_memory("Round %s end | Round %s summary of gold balances and ship allocations: %s" % [
+		State.game_round,
+		State.game_round,
+		" | ".join(parts),
+	])
+
+func _on_record_game_continued_after_gold_tie(previous_round: int, next_round: int, tied_player_ids: Array[int], tied_gold: int) -> void:
+	_record_memory("Round %s | %s are tied at %d gold (>= %d). The game continues to round %d, with each player having all %d ships available to allocate for exploration or to keep at home." % [
+		previous_round,
+		_format_player_names(tied_player_ids),
+		tied_gold,
+		State.WIN_GOLD,
+		next_round,
+		State.SHIP_COUNT,
+	])

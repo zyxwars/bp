@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://btma0r00xvlm7"]
+
+[ext_resource type="Theme" uid="uid://brryrwy431s5k" path="res://ui/common/theme.tres" id="1_tutorial"]
+[ext_resource type="Script" uid="uid://cunsyrcjk2ih1" path="res://ui/dialogs/tutorial_phase_dialog.gd" id="2_tutorial"]
+[ext_resource type="PackedScene" uid="uid://bdxsqwquejg0c" path="res://ui/common/dialog.tscn" id="3_tutorial"]
+[ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="5_tutorial"]
+[ext_resource type="Texture2D" uid="uid://bvrunmt6h477u" path="res://assets/icons/arrow_forward.svg" id="6_tutorial"]
+
+[node name="TutorialPhaseDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tutorial")
+script = ExtResource("2_tutorial")
+
+[node name="Dialog" parent="." instance=ExtResource("3_tutorial")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -288.0
+offset_top = -132.0
+offset_right = 288.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" parent="Dialog/MarginContainer/VBoxContainer" index="0"]
+size_flags_vertical = 3
+
+[node name="HintLabel" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "Hint text"
+fit_content = true
+autowrap_mode = 3
+scroll_active = false
+
+[node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Buttons" index="0" instance=ExtResource("5_tutorial")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="Icon" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" index="0"]
+texture = ExtResource("6_tutorial")
+
+[node name="Title" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" index="1"]
+text = "Tutorial"
+
+[node name="CloseButton" parent="Dialog/Control" index="1"]
+visible = false
+
+[editable path="Dialog"]
