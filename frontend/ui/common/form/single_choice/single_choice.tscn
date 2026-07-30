@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b5a3x5j2xyehm"]
+
+[ext_resource type="Script" uid="uid://d04wmpn7q8pk5" path="res://ui/common/form/single_choice/single_choice.gd" id="1_x8b4v"]
+
+[node name="SingleChoice" type="VBoxContainer" unique_id=2129175413]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+script = ExtResource("1_x8b4v")
+
+[node name="Label" type="Label" parent="." unique_id=617442152]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=1632019596]
+unique_name_in_owner = true
+layout_mode = 2

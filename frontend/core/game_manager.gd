@@ -14,6 +14,9 @@ func _ready():
 # All play-testing data from this demo is logged on the backend
 
 func _log(data: Dictionary) -> void:
+	if State.is_tutorial_round:
+		return
+
 	var body = {"userId": State.user_id, "sessionId": State.session_id, "data": data}
 	await ApiService._async_post("/log", body)
 
@@ -74,6 +77,10 @@ func _on_decide_attack_side_submitted(player_id: int, side: State.AttackSide, pr
 	})
 	Events.player_attack_side_decided.emit(player_id, side, discussion)
 
+func _show_tutorial_phase(phase_id: String, context: Dictionary = {}) -> void:
+	Events.tutorial_phase_started.emit.call_deferred(phase_id, context)
+	await Events.tutorial_phase_started_acknowledged
+
 
 ## Main game loop
 func _game_loop():
@@ -104,6 +111,18 @@ func _game_loop():
 
 		Events.player_won.emit(max_gold_player.id)
 		return
+	elif max_gold_player_count > 1 and max_gold_player.gold >= State.WIN_GOLD:
+		var tied_player_ids: Array[int] = []
+		for player in State.players:
+			if player.gold == max_gold_player.gold:
+				tied_player_ids.append(player.id)
+
+		Events.game_continued_after_gold_tie.emit(
+			State.game_round - 1,
+			State.game_round,
+			tied_player_ids,
+			max_gold_player.gold
+		)
 
 	_log({
 		"type": "roundStarted",
@@ -120,6 +139,10 @@ func _game_loop():
 
 	# Exploration
 	# Use deferred call to avoid missing events in the await loop
+	if State.is_tutorial_round:
+		await _show_tutorial_phase("overview")
+		await _show_tutorial_phase("exploration")
+
 	Events.deciding_exploration.emit.call_deferred()
 
 	for _i in State.players:
@@ -132,11 +155,15 @@ func _game_loop():
 	await Events.starting_attack_phase
 
 	# Attack
-	var attacker = State.players.pick_random()
+	# Always choose this player as attacker during tutorial for consistency
+	var attacker = State.get_this_player() if State.is_tutorial_round else State.players.pick_random()
 
 	# Wait for animation
 	Events.attacker_chosen.emit.call_deferred(attacker.id)
 	await Events.attacker_chosen_acknowledged
+
+	if State.is_tutorial_round:
+		await _show_tutorial_phase("attacker", {"attacker_id": attacker.id})
 
 	Events.deciding_attack.emit.call_deferred(attacker.id)
 
@@ -148,6 +175,12 @@ func _game_loop():
 
 	# Defense
 	var defender = State.players[defender_id]
+	if State.is_tutorial_round:
+		await _show_tutorial_phase("defender", {
+			"attacker_id": decided_attacker_id,
+			"defender_id": defender.id,
+		})
+
 	Events.deciding_defense.emit.call_deferred(decided_attacker_id, defender.id)
 
 	var decide_defense_res = await Events.defense_decided
@@ -160,6 +193,12 @@ func _game_loop():
 			invited_player_ids.append(v)
 
 	# Allies
+	if State.is_tutorial_round and not invited_player_ids.is_empty():
+		await _show_tutorial_phase("allies", {
+			"attacker_id": attacker.id,
+			"defender_id": defender.id,
+		})
+
 	Events.deciding_attack_sides.emit.call_deferred(attacker.id, defender.id, attacker_invited_player_ids, defender_invited_player_ids)
 
 	var attacker_ally_ids: Array[int] = []

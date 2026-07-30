@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ylghjlxeykpw"]
+
+[ext_resource type="Script" uid="uid://clcp10kppu5wt" path="res://ui/common/form/likert/likert_scale.gd" id="1_fxpuv"]
+
+[node name="LikertScale" type="Control" unique_id=1122464199]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fxpuv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1596298571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=411601753]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=722026258]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label1" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1077274601]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=519761415]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LikertStep" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1603619922 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep2" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1861638665 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep3" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=283532801 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep4" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1479365921 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep5" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=238831011 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep6" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=350519496 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="LikertStep7" parent="VBoxContainer/HBoxContainer/HBoxContainer" unique_id=334280489 instance_placeholder="res://ui/common/form/likert/likert_step.tscn"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=20898080]
+unique_name_in_owner = true
+layout_mode = 2

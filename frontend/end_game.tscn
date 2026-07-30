@@ -6,14 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://batjm2ypm5kx" path="res://assets/avatars/red.svg" id="3_b8sqn"]
 [ext_resource type="PackedScene" uid="uid://bogevp3uxi6bc" path="res://world/world_environment.tscn" id="4_2goxq"]
 [ext_resource type="Shader" uid="uid://ca8xr8mmox5jd" path="res://world/water.gdshader" id="5_bx16a"]
-[ext_resource type="PackedScene" uid="uid://bdxsqwquejg0c" path="res://ui/common/dialog.tscn" id="6_h2oix"]
 [ext_resource type="PackedScene" uid="uid://c4wj2r443a7g7" path="res://assets/islands/islands.glb" id="6_j6s1x"]
-[ext_resource type="PackedScene" uid="uid://lm5v78efgrvf" path="res://ui/common/hint_label.tscn" id="7_1si2d"]
 [ext_resource type="PackedScene" uid="uid://xk500q20rbdg" path="res://assets/models/Sail Ship.glb" id="8_1si2d"]
-[ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="8_s37n4"]
 [ext_resource type="PackedScene" uid="uid://cy6dy2e74dqri" path="res://world/firework_paricles.tscn" id="9_s37n4"]
-[ext_resource type="Texture2D" uid="uid://bvrunmt6h477u" path="res://assets/icons/arrow_forward.svg" id="9_yuwmv"]
 [ext_resource type="PackedScene" uid="uid://b14qh6myfesqo" path="res://assets/models/Port_SecondAge_Level3.gltf" id="10_yuwmv"]
+[ext_resource type="PackedScene" uid="uid://cpnm2xisrgjxb" path="res://ui/dialogs/postgame_survey_dialog.tscn" id="11_yuwmv"]
+[ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="12_x0i1r"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_7udvg"]
 
@@ -52,6 +50,67 @@ shader_parameter/foam_range = 1.0
 material = SubResource("ShaderMaterial_w6b5a")
 size = Vector2(500, 500)
 
+[sub_resource type="Animation" id="Animation_fade_in_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeOverlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_fade_in"]
+resource_name = "fade_in"
+length = 0.225
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeOverlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fade_in"]
+_data = {
+&"RESET": SubResource("Animation_fade_in_reset"),
+&"fade_in": SubResource("Animation_fade_in")
+}
+
 [node name="EndGame" type="Node" unique_id=1226396329]
 script = ExtResource("1_mao43")
 
@@ -64,33 +123,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1419222744]
+[node name="WinnerDialog" type="PanelContainer" parent="Control" unique_id=1419222744]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -116.0
-offset_top = 123.0
+offset_top = -180.0
 offset_right = 116.0
-offset_bottom = 404.0
+offset_bottom = 180.0
 grow_horizontal = 2
+grow_vertical = 2
 pivot_offset = Vector2(14, -28)
 theme = ExtResource("1_5mt7g")
 theme_override_styles/panel = ExtResource("2_mao43")
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=2113423573]
+[node name="MarginContainer" type="MarginContainer" parent="Control/WinnerDialog" unique_id=2113423573]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=1459348138]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/WinnerDialog/MarginContainer" unique_id=1459348138]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 16
 
-[node name="Avatar" type="TextureRect" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1386344052]
+[node name="Avatar" type="TextureRect" parent="Control/WinnerDialog/MarginContainer/VBoxContainer" unique_id=1386344052]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
@@ -98,7 +162,7 @@ texture = ExtResource("3_b8sqn")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="Winner" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=986229243]
+[node name="Winner" type="Label" parent="Control/WinnerDialog/MarginContainer/VBoxContainer" unique_id=986229243]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
@@ -106,49 +170,20 @@ theme_override_font_sizes/font_size = 32
 text = "Red won!"
 autowrap_mode = 3
 
-[node name="FormDialog" type="Control" parent="Control" unique_id=341450363]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_5mt7g")
-
-[node name="Dialog" parent="Control/FormDialog" unique_id=66265892 instance=ExtResource("6_h2oix")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -272.0
-offset_top = -55.5
-offset_right = 272.0
-offset_bottom = 55.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HintLabel" parent="Control/FormDialog/Dialog/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(66265892, 49802641) index="0" unique_id=259648368 instance=ExtResource("7_1si2d")]
-layout_mode = 2
-text = "Press 'Continue' to open the post-game survey."
-
-[node name="SubmitButton" parent="Control/FormDialog/Dialog/MarginContainer/VBoxContainer/Buttons" parent_id_path=PackedInt32Array(66265892, 1298444312) index="0" unique_id=1619861871 instance=ExtResource("8_s37n4")]
+[node name="SurveyButton" parent="Control/WinnerDialog/MarginContainer/VBoxContainer" unique_id=2029506759 instance=ExtResource("12_x0i1r")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continue"
+text = "Continue to survey"
 
-[node name="Icon" parent="Control/FormDialog/Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="0" unique_id=917818684]
-texture = ExtResource("9_yuwmv")
-
-[node name="Title" parent="Control/FormDialog/Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="1" unique_id=2141720592]
-text = "Thank you for playing"
-
-[node name="CloseButton" parent="Control/FormDialog/Dialog/Control" parent_id_path=PackedInt32Array(66265892, 1090258654) index="1" unique_id=1248636943]
+[node name="PostgameSurveyDialog" parent="Control" unique_id=1509966690 instance=ExtResource("11_yuwmv")]
+unique_name_in_owner = true
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="World" type="Node3D" parent="." unique_id=1663157436]
 
@@ -210,4 +245,19 @@ transform = Transform3D(-3.2366014, 0, -2.350407, 0, 4, 0, 2.350407, 0, -3.23660
 [node name="ColorableBuildings" type="Node3D" parent="World/Island2" unique_id=2104787612]
 transform = Transform3D(0.13675304, 0, -0.9906052, 0, 1, 0, 0.9906052, 0, 0.13675304, 1.2365341, 0, 0.8984833)
 
-[editable path="Control/FormDialog/Dialog"]
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=2076450997]
+layer = 10
+
+[node name="FadeOverlay" type="ColorRect" parent="FadeLayer" unique_id=1247792577]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FadeInAnimation" type="AnimationPlayer" parent="FadeLayer" unique_id=2127328425]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_fade_in")

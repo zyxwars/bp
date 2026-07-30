@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cpnm2xisrgjxb"]
+
+[ext_resource type="Theme" uid="uid://brryrwy431s5k" path="res://ui/common/theme.tres" id="1_hq5dd"]
+[ext_resource type="Script" uid="uid://83oopvia6xr1" path="res://ui/dialogs/postgame_survey_dialog.gd" id="2_hq5dd"]
+[ext_resource type="PackedScene" uid="uid://bdxsqwquejg0c" path="res://ui/common/dialog.tscn" id="3_emltl"]
+[ext_resource type="PackedScene" uid="uid://wk5sbxatqx5" path="res://ui/common/submit_button.tscn" id="4_g75tk"]
+[ext_resource type="Texture2D" uid="uid://bvrunmt6h477u" path="res://assets/icons/arrow_forward.svg" id="5_sqkcx"]
+
+[node name="PostgameSurveyDialog" type="Control" unique_id=1509966690]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_hq5dd")
+script = ExtResource("2_hq5dd")
+
+[node name="Dialog" parent="." unique_id=66265892 instance=ExtResource("3_emltl")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -468.5
+offset_top = -384.0
+offset_right = 468.5
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" parent="Dialog/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(66265892, 63976594) index="0" unique_id=49802641]
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" index="0" unique_id=840446894]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer" unique_id=1046594348]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer" unique_id=2038755317]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Intro" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Thanks for playing. Please answer a few short questions about your experience."
+autowrap_mode = 3
+
+[node name="Container" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer" unique_id=286851333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Content/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1619861871 instance=ExtResource("4_g75tk")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Submit"
+
+[node name="Icon" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="0" unique_id=917818684]
+texture = ExtResource("5_sqkcx")
+
+[node name="Title" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="1" unique_id=2141720592]
+text = "Post-game survey"
+
+[node name="CloseButton" parent="Dialog/Control" parent_id_path=PackedInt32Array(66265892, 1090258654) index="1" unique_id=1248636943]
+visible = false
+
+[editable path="Dialog"]

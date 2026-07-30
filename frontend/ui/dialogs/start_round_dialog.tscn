@@ -13,7 +13,8 @@ anchors_preset = 0
 theme = ExtResource("1_nx23q")
 script = ExtResource("1_jarn2")
 
-[node name="Dialog" parent="." unique_id=66265892 instance=ExtResource("3_ppor1")]
+[node name="BottomLeftDialog" parent="." unique_id=66265892 instance=ExtResource("3_ppor1")]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -23,22 +24,58 @@ offset_right = 544.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="HintLabel" parent="Dialog/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(66265892, 49802641) index="0" unique_id=259648368 instance=ExtResource("4_nx23q")]
+[node name="BottomLeftHintLabel" parent="BottomLeftDialog/MarginContainer/VBoxContainer/Content" parent_id_path=PackedInt32Array(66265892, 49802641) index="0" unique_id=259648368 instance=ExtResource("4_nx23q")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Press 'Continue' to start next round"
 
-[node name="SubmitButton" parent="Dialog/MarginContainer/VBoxContainer/Buttons" parent_id_path=PackedInt32Array(66265892, 1298444312) index="0" unique_id=1619861871 instance=ExtResource("5_8hp4e")]
+[node name="BottomLeftSubmitButton" parent="BottomLeftDialog/MarginContainer/VBoxContainer/Buttons" parent_id_path=PackedInt32Array(66265892, 1298444312) index="0" unique_id=1619861871 instance=ExtResource("5_8hp4e")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Continue"
 
-[node name="Icon" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="0" unique_id=917818684]
+[node name="Icon" parent="BottomLeftDialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="0" unique_id=917818684]
 texture = ExtResource("6_10jsw")
 
-[node name="Title" parent="Dialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="1" unique_id=2141720592]
+[node name="Title" parent="BottomLeftDialog/Control/Title/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(66265892, 744011408) index="1" unique_id=2141720592]
 text = "Next Round"
 
-[node name="CloseButton" parent="Dialog/Control" parent_id_path=PackedInt32Array(66265892, 1090258654) index="1" unique_id=1248636943]
+[node name="CloseButton" parent="BottomLeftDialog/Control" parent_id_path=PackedInt32Array(66265892, 1090258654) index="1" unique_id=1248636943]
 visible = false
 
-[editable path="Dialog"]
+[node name="CenterDialog" parent="." instance=ExtResource("3_ppor1")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -55.5
+offset_right = 272.0
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterHintLabel" parent="CenterDialog/MarginContainer/VBoxContainer/Content" index="0" instance=ExtResource("4_nx23q")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Press 'Continue' to start the tutorial round and learn how the game works"
+
+[node name="CenterSubmitButton" parent="CenterDialog/MarginContainer/VBoxContainer/Buttons" index="0" instance=ExtResource("5_8hp4e")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="Icon" parent="CenterDialog/Control/Title/MarginContainer/HBoxContainer" index="0"]
+texture = ExtResource("6_10jsw")
+
+[node name="Title" parent="CenterDialog/Control/Title/MarginContainer/HBoxContainer" index="1"]
+text = "Next Round"
+
+[node name="CloseButton" parent="CenterDialog/Control" index="1"]
+visible = false
+
+[editable path="BottomLeftDialog"]
+[editable path="CenterDialog"]

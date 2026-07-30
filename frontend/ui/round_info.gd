@@ -14,7 +14,10 @@ func _ready() -> void:
 	Events.starting_exploration_resolution.connect(func(): _on_phase_changed("Exploration Resolution"))
 
 func _on_round_started():
-	_round.text = "Round: %d" % State.game_round
+	if (State.is_tutorial_round):
+		_round.text = "Tutorial round"
+	else:
+		_round.text = "Round: %d" % State.game_round
 
 func _on_phase_changed(phase_name: String):
 	_phase.text = "Phase: %s" % phase_name

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://drd17w7jek3cu"]
+
+[node name="SingleChoiceItem" type="CheckBox" unique_id=21840557]
+text = "test"

@@ -47,6 +47,11 @@ func _ready() -> void:
 func _on_game_started():
 	show()
 	_gold.text = "%d" % _player.gold
+	_attack_gold_change.text = ""
+	_attack_gold_change.remove_theme_color_override("font_color")
+	_exploration_gold_change.text = ""
+	_exploration_gold_change.remove_theme_color_override("font_color")
+	_set_last_message("")
 
 
 func _on_round_started():

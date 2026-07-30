@@ -6,12 +6,10 @@ class_name HelpDialog extends Control
 
 var _pages: Array[Node]
 var _current_page := 0
-var _opened_from_game_start := false
 
 func _ready() -> void:
 	# Pages are sorted by their order in the scene tree
 	_pages = get_tree().get_nodes_in_group("page")
-	Events.game_started.connect(_open_from_game_start)
 	Events.help_opened.connect(_open)
 	_dialog.closed.connect(_close)
 	_back_button.pressed.connect(_on_back_pressed)
@@ -19,11 +17,7 @@ func _ready() -> void:
 	_show_page(0)
 	hide()
 
-func _open_from_game_start():
-	_opened_from_game_start = true
-	_open()
-
-## Show help at the start of the game or when player opens it explictly
+## Show the full manual when the player opens help explicitly.
 func _open():
 	_show_page(0)
 	show()
@@ -45,7 +39,4 @@ func _on_next_pressed() -> void:
 		_show_page(_current_page + 1)
 
 func _close() -> void:
-	if _opened_from_game_start:
-		_opened_from_game_start = false
-		Events.help_closed.emit()
 	hide()

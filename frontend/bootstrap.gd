@@ -6,10 +6,9 @@ extends Node
 var config = ConfigFile.new()
 
 var backend_url: String
+var postgame_redirect_url: String
 
 var forms_enabled: bool
-var pregame_form: String
-var postgame_form: String
 
 func _ready():
 	var err = config.load("res://config.cfg")
@@ -25,8 +24,5 @@ func _ready():
 	forms_enabled = config.get_value("forms", "forms_enabled", false)
 	prints("forms_enabled", forms_enabled)
 
-	pregame_form = config.get_value("forms", "pregame_form", "")
-	prints("pregame_form", pregame_form)
-
-	postgame_form = config.get_value("forms", "postgame_form", "")
-	prints("postgame_form", postgame_form)
+	postgame_redirect_url = config.get_value("forms", "postgame_redirect_url", "")
+	prints("postgame_redirect_url", postgame_redirect_url)

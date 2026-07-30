@@ -28,6 +28,12 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Name"
 
+[node name="Detail" type="Label" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Invited by Red."
+
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1092333919]
 layout_mode = 2
 

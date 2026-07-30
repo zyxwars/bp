@@ -65,11 +65,15 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content" unique_id=79745161]
+[node name="Label" type="RichTextLabel" parent="Dialog/MarginContainer/VBoxContainer/Content" unique_id=79745161]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-autowrap_mode = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 
 [node name="HSeparator" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content" unique_id=189638941]
 layout_mode = 2
@@ -81,6 +85,7 @@ layout_mode = 2
 [node name="Attackers" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=1933954796]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=702795978]
 layout_mode = 2
@@ -94,7 +99,32 @@ text = "VS"
 [node name="Defenders" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content/HBoxContainer3" unique_id=874648979]
 unique_name_in_owner = true
 layout_mode = 2
-alignment = 2
+size_flags_horizontal = 3
+
+[node name="NeutralSeparator" type="HBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" unique_id=1762555241]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="LeftLine" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content/NeutralSeparator" unique_id=668405583]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Dialog/MarginContainer/VBoxContainer/Content/NeutralSeparator" unique_id=553588888]
+layout_mode = 2
+text = "Neutral players"
+
+[node name="RightLine" type="HSeparator" parent="Dialog/MarginContainer/VBoxContainer/Content/NeutralSeparator" unique_id=1273548459]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NeutralPlayers" type="VBoxContainer" parent="Dialog/MarginContainer/VBoxContainer/Content" unique_id=1065397516]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="Buttons" type="HBoxContainer" parent="Dialog/MarginContainer/VBoxContainer" unique_id=1298444312]
 layout_mode = 2

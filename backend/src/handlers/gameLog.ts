@@ -121,7 +121,12 @@ export function logGame(dto: LogGameRequest) {
   mkdirSync(config.logDir, { recursive: true });
   const filePath = path.join(
     config.logDir,
-    `${dto.userId}-${dto.sessionId}.jsonl`
+    `${
+      dto.userId.length > 0 ? dto.userId : "undefined"
+    }-${dto.sessionId.replaceAll(":", "-")}.jsonl`
   );
-  appendFileSync(filePath, JSON.stringify(dto.data) + "\n");
+  appendFileSync(
+    filePath,
+    JSON.stringify({ timestamp: new Date().toISOString(), ...dto.data }) + "\n"
+  );
 }
